@@ -1,0 +1,7 @@
+{
+  "name": "cyclee",
+  "compatibility_date": "2026-11-1",
+  "assets": {
+    "directory": "./site"
+  }
+}
