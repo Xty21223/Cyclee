@@ -7,14 +7,18 @@
     <link rel="stylesheet" href="style.css">
   </head>
   <body>
+  <script src="https://jsdelivr.net"></script>
   <header>
     <nav>
       <button class="menu-button" onclick="fetchfeed()">Projects</button>
-      <button class="menu-button" style="cursor: alias;" onclick="window.open('https://github.com/xty21223', '_blank')">Contact</button>
+      <button class="menu-button" style="cursor: alias;" onclick="window.open('https://github.com/xty21223', '_blank')">Contact</button> 
     </nav>
   </header>
+  <main id="dynamic">
     <script src="index.js"></script>
     <h1>Cyclee</h1>
     <p>Welcome to Cyclee! Cyclee is a platform for sharing and discovering projects that involve upcycling. Learn how to get started with upcycling and save money and the environment.</p>
+    <button class="begin-button" onclick="fetchfeed()">Begin!</button>
+  </main>
   </body>
   </html>
