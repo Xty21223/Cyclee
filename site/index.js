@@ -19,6 +19,8 @@ async function fetchfeed() {
   })
 );
 content.innerHTML = `<h1>Feed</h1><p>Loaded ${cachedProjects.length} project(s).</p>`;
+await new Promise(r => setTimeout(r, 500));
+renderfeedlist(cachedProjects);
   }
   catch (error) {
     console.error("Error loading feed:", error);
@@ -45,6 +47,12 @@ function renderfeedlist(cachedProjects) {
       }
       else if (line.startsWith("date:")) {
         date = line.replace("date:", "").trim();
+      }
+      else if (line.startsWith("tags:")) {
+        tags = line.replace("tags:", "").trim().split("[").split("]").join("").split(",").map(tag => tag.trim());
+      }
+      else if (line.startsWith("description:")) {
+        description = line.replace("description:", "").trim();
       }
     content.innerHTML = `<h1>Feed</h1>` + projects.join("");
     });
