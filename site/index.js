@@ -48,13 +48,13 @@ function renderfeedlist(cachedProjects) {
       else if (line.startsWith("date:")) {
         date = line.replace("date:", "").trim();
       }
-      else if (line.startsWith("tags:")) {
-        tags = line.replace("tags:", "").trim().split("[").split("]").join("").split(",").map(tag => tag.trim());
-      }
+      // else if (line.startsWith("tags:")) {
+      //   tags = line.replace("tags:", "").trim().split("[").split("]").join("").split(",").map(tag => tag.trim());
+      // }
       else if (line.startsWith("description:")) {
         description = line.replace("description:", "").trim();
       }
-    content.innerHTML = `<h1>Feed</h1>` + projects.join("");
     });
+    content.innerHTML = `<h1>Feed</h1>` + projects.join("");
   });
 }
