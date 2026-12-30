@@ -1,5 +1,4 @@
 let cachedProjects = [];
-const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 async function fetchfeed() {
   const content = document.getElementById("dynamic");
@@ -10,7 +9,7 @@ async function fetchfeed() {
     const items = await response.json();
     const folders = items.filter(item => item.type === "dir");
     content.innerHTML = `<h1>Feed</h1><p>Found ${folders.length} project(s).</p>`;
-    await delay(500);
+    await new Promise(r => setTimeout(r, 500));
     cachedProjects = await Promise.all(
     folders.map(async (folder) => {
       const mdUrl = `https://raw.githubusercontent.com/Xty21223/Cyclee-projects/main/projects/${folder.name}/main.md`;
@@ -25,4 +24,29 @@ content.innerHTML = `<h1>Feed</h1><p>Loaded ${cachedProjects.length} project(s).
     console.error("Error loading feed:", error);
     content.innerHTML = "<h1>Error!</h1><p>Please reload. The service, repository, or your wifi may be down.</p>";
   }
+}
+
+function renderfeedlist(cachedProjects) {
+  const content = document.getElementById("dynamic");
+  content.innerHTML = "<h1>Feed</h1><p>Rendering list...</p>";
+  const projects = cachedProjects.map(project => {
+    const metadata = project.rawMarkdown.split("---");
+    let title = project.folderName;
+    let author = "";
+    let date = "";
+    let tags = [];
+    let description = "";
+    metadata[1].split("\n").forEach(line => {
+      if (line.startsWith("title:")) {
+        title = line.replace("title:", "").trim();
+      }
+      else if (line.startsWith("author:")) {
+        author = line.replace("author:", "").trim();
+      }
+      else if (line.startsWith("date:")) {
+        date = line.replace("date:", "").trim();
+      }
+    content.innerHTML = `<h1>Feed</h1>` + projects.join("");
+    });
+  });
 }
