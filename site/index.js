@@ -54,8 +54,8 @@ function renderfeedlist(cachedProjects) {
       else if (line.startsWith("description:")) {
         description = line.replace("description:", "").trim();
       }
-      return title + author + date + tags + description;
     });
+    return title + "<br>" + author + "<br>" + date + "<br>" + "Tags not available." + "<br>" + description;
   });
-  content.innerHTML = `<h1>Feed</h1>` + projects.join("");
+  content.innerHTML = `<h1>Feed</h1>` + projects.join();
 }
