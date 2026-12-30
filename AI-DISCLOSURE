@@ -1,0 +1,13 @@
+# About the use of artifical intelligence and other assitive programs within Cyclee.
+
+## Commited to transparency
+* 100% of the code and proejcts (aside from those with clear labeling that are used only as references) on Cyclee are written by hand. You can see the commit history [here](https://github.com/Xty21223/Cyclee/commits/).
+* Git keeps a log of every edit (commit) to the Cyclee project, so outisde contributors will also be credited.
+* AI is used for:
+    * Site monitoring
+    * Finding security issues
+    * As a reference for coding help.
+    * Legal advice
+* Use of LLMs (Such as Gemini, DeepSeek, ChatGPT, and Gemini) is cited per APA 7th Edition.
+
+## Citiation form
