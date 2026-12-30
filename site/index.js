@@ -55,7 +55,7 @@ function renderfeedlist(cachedProjects) {
         description = line.replace("description:", "").trim();
       }
     });
-    return title + "<br>" + author + "<br>" + date + "<br>" + "Tags not available." + "<br>" + description;
+    return `<div class="project-box"><b><a href=\"renderproject(${project.folderName})\">` + title + "</a></b><br>" + author + "<br>" + date + "<br>" + "Tags not available." + "<br>" + description + "</div>";
   });
   content.innerHTML = `<h1>Feed</h1>` + projects.join();
 }
